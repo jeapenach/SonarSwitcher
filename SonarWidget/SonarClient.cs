@@ -19,6 +19,19 @@ namespace SonarWidget
         public override string ToString() => Name;
     }
 
+    /// <summary>Preset (config) de Sonar. Channel es el virtualAudioDevice: game, chatRender, chatCapture, media, aux.</summary>
+    public sealed class PresetItem
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public string Channel { get; set; }
+        public bool IsPreset { get; set; }       // false = el "Custom" propio del canal
+        public bool IsFavorite { get; set; }
+        public int FavoritePosition { get; set; }
+        public string Display { get { return IsFavorite ? "\u2605 " + Name : Name; } }
+        public override string ToString() { return Name; }
+    }
+
     /// <summary>
     /// Cliente de la API local (no oficial) de SteelSeries GG / Sonar.
     /// 1) GG responde por HTTPS (certificado autofirmado) en 127.0.0.1:{puerto GG}
@@ -134,6 +147,82 @@ namespace SonarWidget
                 return true;
             }
         });
+
+        /// <summary>Canal de la interfaz ("game","chat","media","aux","mic") -> virtualAudioDevice de Sonar.</summary>
+        public static string PresetChannelOf(string channel)
+        {
+            switch (channel)
+            {
+                case "chat": return "chatRender";
+                case "mic": return "chatCapture";
+                default: return channel;
+            }
+        }
+
+        /// <summary>Todos los presets de Sonar (de todos los canales).</summary>
+        public Task<List<PresetItem>> GetPresetsAsync() => WithRetry(async () =>
+        {
+            var arr = JsonArray.Parse(await GetTextAsync(new Uri(_sonarBase + "/configs")));
+            var list = new List<PresetItem>();
+            foreach (var v in arr)
+            {
+                var o = v.GetObject();
+                list.Add(new PresetItem
+                {
+                    Id = o.GetNamedString("id"),
+                    Name = o.GetNamedString("name", ""),
+                    Channel = o.GetNamedString("virtualAudioDevice", ""),
+                    IsPreset = o.GetNamedBoolean("isPreset", false),
+                    IsFavorite = o.GetNamedBoolean("isFavorite", false),
+                    FavoritePosition = (int)o.GetNamedNumber("favoritePosition", -1)
+                });
+            }
+            return list;
+        });
+
+        /// <summary>virtualAudioDevice -> id del preset seleccionado.</summary>
+        public Task<Dictionary<string, string>> GetSelectedPresetsAsync() => WithRetry(async () =>
+        {
+            var arr = JsonArray.Parse(await GetTextAsync(new Uri(_sonarBase + "/configs/selected")));
+            var map = new Dictionary<string, string>();
+            foreach (var v in arr)
+            {
+                var o = v.GetObject();
+                map[o.GetNamedString("virtualAudioDevice")] = o.GetNamedString("id");
+            }
+            return map;
+        });
+
+        public Task<bool> SelectPresetAsync(string presetId) => WithRetry(async () =>
+        {
+            await PutAsync($"{_sonarBase}/configs/{Uri.EscapeDataString(presetId)}/select", "preset");
+            return true;
+        });
+
+        /// <summary>true si el micrófono (chatCapture) de Sonar está silenciado.</summary>
+        public Task<bool> GetMicMutedAsync() => WithRetry(async () =>
+        {
+            var root = JsonObject.Parse(await GetTextAsync(new Uri(_sonarBase + "/volumeSettings/classic")));
+            return root.GetNamedObject("devices").GetNamedObject("chatCapture")
+                       .GetNamedObject("classic").GetNamedBoolean("muted", false);
+        });
+
+        public Task<bool> SetMicMutedAsync(bool muted) => WithRetry(async () =>
+        {
+            await PutAsync($"{_sonarBase}/volumeSettings/classic/chatCapture/Mute/{(muted ? "true" : "false")}", "mute");
+            return true;
+        });
+
+        private async Task PutAsync(string url, string what)
+        {
+            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(8)))
+            using (var content = new HttpStringContent(""))
+            using (var resp = await _http.PutAsync(new Uri(url), content).AsTask(cts.Token))
+            {
+                if (!resp.IsSuccessStatusCode)
+                    throw new InvalidOperationException($"Sonar respondio {(int)resp.StatusCode} ({what}).");
+            }
+        }
 
         private async Task<string> GetTextAsync(Uri uri)
         {

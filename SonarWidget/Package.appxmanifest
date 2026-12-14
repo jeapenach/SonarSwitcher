@@ -10,7 +10,7 @@
   <Identity
     Name="796a56cd-8e43-414a-8177-06b3cccc083d"
     Publisher="CN=Sonar Switcher"
-    Version="1.0.0.0" />
+    Version="1.1.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="796a56cd-8e43-414a-8177-06b3cccc083d" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

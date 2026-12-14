@@ -132,6 +132,7 @@
       <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Loc.cs" />
     <Compile Include="SonarClient.cs" />
   </ItemGroup>
   <ItemGroup>

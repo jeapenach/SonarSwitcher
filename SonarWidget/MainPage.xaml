@@ -10,9 +10,8 @@
             <TextBlock Text="Sonar" FontSize="18" FontWeight="SemiBold"/>
 
             <StackPanel Spacing="4">
-                <TextBlock Text="Todas las salidas" FontWeight="SemiBold"/>
+                <TextBlock x:Name="LblAll" FontWeight="SemiBold"/>
                 <ComboBox x:Name="AllCombo" HorizontalAlignment="Stretch"
-                          PlaceholderText="Elegir un dispositivo para todo"
                           DisplayMemberPath="Name"
                           SelectionChanged="All_SelectionChanged"/>
             </StackPanel>
@@ -20,22 +19,22 @@
             <Rectangle Height="1" Fill="Gray" Opacity="0.4" Margin="0,4"/>
 
             <StackPanel Spacing="4">
-                <TextBlock Text="Juego"/>
+                <TextBlock x:Name="LblGame"/>
                 <ComboBox x:Name="GameCombo" Tag="game" HorizontalAlignment="Stretch"
                           DisplayMemberPath="Name" SelectionChanged="Channel_SelectionChanged"/>
             </StackPanel>
             <StackPanel Spacing="4">
-                <TextBlock Text="Chat"/>
+                <TextBlock x:Name="LblChat"/>
                 <ComboBox x:Name="ChatCombo" Tag="chat" HorizontalAlignment="Stretch"
                           DisplayMemberPath="Name" SelectionChanged="Channel_SelectionChanged"/>
             </StackPanel>
             <StackPanel Spacing="4">
-                <TextBlock Text="Multimedia"/>
+                <TextBlock x:Name="LblMedia"/>
                 <ComboBox x:Name="MediaCombo" Tag="media" HorizontalAlignment="Stretch"
                           DisplayMemberPath="Name" SelectionChanged="Channel_SelectionChanged"/>
             </StackPanel>
             <StackPanel Spacing="4">
-                <TextBlock Text="Auxiliar"/>
+                <TextBlock x:Name="LblAux"/>
                 <ComboBox x:Name="AuxCombo" Tag="aux" HorizontalAlignment="Stretch"
                           DisplayMemberPath="Name" SelectionChanged="Channel_SelectionChanged"/>
             </StackPanel>
@@ -43,9 +42,40 @@
             <Rectangle Height="1" Fill="Gray" Opacity="0.4" Margin="0,4"/>
 
             <StackPanel Spacing="4">
-                <TextBlock Text="Micrófono"/>
+                <TextBlock x:Name="LblMic"/>
                 <ComboBox x:Name="MicCombo" Tag="mic" HorizontalAlignment="Stretch"
                           DisplayMemberPath="Name" SelectionChanged="Channel_SelectionChanged"/>
+                <Button x:Name="MuteButton" HorizontalAlignment="Stretch" Click="Mute_Click"/>
+            </StackPanel>
+
+            <Rectangle Height="1" Fill="Gray" Opacity="0.4" Margin="0,4"/>
+
+            <TextBlock x:Name="PresetsHeader" FontWeight="SemiBold"/>
+
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LblPGame"/>
+                <ComboBox x:Name="PresetGameCombo" Tag="game" HorizontalAlignment="Stretch"
+                          DisplayMemberPath="Display" SelectionChanged="Preset_SelectionChanged"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LblPChat"/>
+                <ComboBox x:Name="PresetChatCombo" Tag="chat" HorizontalAlignment="Stretch"
+                          DisplayMemberPath="Display" SelectionChanged="Preset_SelectionChanged"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LblPMedia"/>
+                <ComboBox x:Name="PresetMediaCombo" Tag="media" HorizontalAlignment="Stretch"
+                          DisplayMemberPath="Display" SelectionChanged="Preset_SelectionChanged"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LblPAux"/>
+                <ComboBox x:Name="PresetAuxCombo" Tag="aux" HorizontalAlignment="Stretch"
+                          DisplayMemberPath="Display" SelectionChanged="Preset_SelectionChanged"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LblPMic"/>
+                <ComboBox x:Name="PresetMicCombo" Tag="mic" HorizontalAlignment="Stretch"
+                          DisplayMemberPath="Display" SelectionChanged="Preset_SelectionChanged"/>
             </StackPanel>
 
             <Grid ColumnSpacing="8" Margin="0,6,0,0">
@@ -53,17 +83,18 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Button x:Name="RefreshButton" Content="Actualizar"
-                        HorizontalAlignment="Stretch" Click="Refresh_Click"/>
+                <Button x:Name="RefreshButton" HorizontalAlignment="Stretch" Click="Refresh_Click"/>
                 <Button x:Name="GearButton" Grid.Column="1" FontFamily="Segoe MDL2 Assets" Content="&#xE713;"
-                        ToolTipService.ToolTip="Opciones avanzadas" Click="Gear_Click"/>
+                        Click="Gear_Click"/>
             </Grid>
 
             <StackPanel x:Name="AdvancedPanel" Visibility="Collapsed" Spacing="4">
-                <TextBlock Text="Puerto de SteelSeries GG (normalmente 6327)" Opacity="0.7" TextWrapping="Wrap"/>
+                <TextBlock x:Name="PortLabel" Opacity="0.7" TextWrapping="Wrap"/>
                 <TextBox x:Name="PortBox" Text="6327" InputScope="Number"/>
-                <TextBlock Text="Solo cambia esto si GG usa otro puerto; luego pulsa Actualizar. El puerto de Sonar se detecta solo."
-                           Opacity="0.6" TextWrapping="Wrap" FontSize="12"/>
+                <TextBlock x:Name="PortHelp" Opacity="0.6" TextWrapping="Wrap" FontSize="12"/>
+                <CheckBox x:Name="ShowAllCheck" Margin="0,8,0,0"
+                          Checked="ShowAll_Changed" Unchecked="ShowAll_Changed"/>
+                <TextBlock x:Name="ShowAllHelp" Opacity="0.6" TextWrapping="Wrap" FontSize="12"/>
             </StackPanel>
 
             <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" Text="..."/>

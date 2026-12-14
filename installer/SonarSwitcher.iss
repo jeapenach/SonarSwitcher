@@ -2,8 +2,8 @@
 ; Antes de compilar, genera el paquete en Visual Studio (Proyecto > Publicar > Crear paquetes de aplicación).
 ; Compilar:  ISCC.exe SonarSwitcher.iss     (o abrirlo en Inno Setup y pulsar F9)
 
-#define AppVersion "1.0.0"
-#define PkgVersion "1.0.0.0"
+#define AppVersion "1.1.0"
+#define PkgVersion "1.1.0.0"
 #define PackageDir "..\SonarWidget\AppPackages\SonarWidget_" + PkgVersion + "_x64_Test"
 
 [Setup]
