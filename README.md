@@ -32,7 +32,9 @@ Open Game Bar (Xbox button on the controller or `Win + G`), open the widget menu
 
 - **Todas las salidas** (all outputs): choose one device and Game, Chat, Media and Aux are all sent to it at once. Handy to jump from the TV to your headset and back.
 - **Juego, Chat, Multimedia, Auxiliar**: one selector per channel, to send each one to a different device.
-- **Micrófono**: choose the input device Sonar uses.
+- **Microphone**: choose the input device Sonar uses.
+- **Presets**: pick the Sonar preset for each channel; the Game channel shows Custom, your GG favorites and the generic presets by default (advanced options: show all).
+- **Mute microphone**: toggle Sonar's mic mute on or off.
 - **Refresh button**: re-reads Sonar's current state (useful if you changed something in the GG app or plugged in a device).
 - **Gear icon**: advanced options (GG's port).
 
@@ -69,6 +71,13 @@ Tested with an Arctis Nova 7X in Classic mode, in October 2026. Not tested with 
 
 The `Microsoft.Gaming.XboxGameBar` NuGet package is restored automatically when building.
 
+## Releasing
+
+1. Bump the version in `SonarWidget/Package.appxmanifest`, `SonarWidget/Properties/AssemblyInfo.cs` and `installer/SonarSwitcher.iss` (`AppVersion` and `PkgVersion`).
+2. Build in Visual Studio (x64, Release): this produces `SonarWidget/AppPackages/SonarWidget_<ver>_x64_Test/SonarWidget_<ver>_x64.msix`.
+3. Compile the installer with Inno Setup 6: `ISCC.exe installer\SonarSwitcher.iss` → `installer/Output/SonarSwitcher-Setup-<ver>.exe`.
+4. Create a GitHub release tagged `v<ver>`, attach that exe and put its SHA256 in the release notes.
+
 ## How it works
 
 The widget talks to the local HTTP API used by the GG app itself:
@@ -85,8 +94,8 @@ GG's port (6327) can be edited in the advanced options (gear icon) in case yours
 ## Known limitations
 
 - Depends on an unofficial API; it can break without notice.
-- Sonar Classic mode only; it doesn't change presets (Quickset) or volumes.
-- The interface is in Spanish.
+- Only Sonar Classic mode; it doesn't change Quickset or volumes.
+- The interface is in Spanish or English, following Windows' language.
 - It is not in the Microsoft Store: the installer uses a self-signed certificate, so Windows may show a SmartScreen warning.
 
 ## Transparency about AI use

@@ -33,6 +33,8 @@ Abre Game Bar (botón Xbox del mando o `Win + G`), abre el menú de widgets y el
 - **Todas las salidas**: elige un dispositivo y Juego, Chat, Multimedia y Auxiliar se envían a él de una vez. Útil para pasar de la TV a los audífonos y volver.
 - **Juego, Chat, Multimedia, Auxiliar**: un selector por canal, para enviar cada uno a un dispositivo distinto.
 - **Micrófono**: elige el dispositivo de entrada que usa Sonar.
+- **Presets**: elige el preset de Sonar de cada canal; el canal Juego muestra por defecto Custom, tus favoritos y los genéricos (opciones avanzadas: mostrar todos).
+- **Silenciar micrófono**: activa o quita el silencio del micrófono de Sonar.
 - **Botón Actualizar**: vuelve a leer el estado actual de Sonar (útil si cambiaste algo en la app de GG o conectaste un dispositivo).
 - **Engranaje**: opciones avanzadas (puerto de GG).
 
@@ -69,6 +71,13 @@ Probado con unos Arctis Nova 7X en modo clásico, en octubre de 2026. No se ha p
 
 El paquete NuGet `Microsoft.Gaming.XboxGameBar` se restaura solo al compilar.
 
+## Publicar una versión
+
+1. Sube la versión en `SonarWidget/Package.appxmanifest`, `SonarWidget/Properties/AssemblyInfo.cs` e `installer/SonarSwitcher.iss` (`AppVersion` y `PkgVersion`).
+2. Compila en Visual Studio (x64, Release): se genera `SonarWidget/AppPackages/SonarWidget_<ver>_x64_Test/SonarWidget_<ver>_x64.msix`.
+3. Compila el instalador con Inno Setup 6: `ISCC.exe installer\SonarSwitcher.iss` → `installer/Output/SonarSwitcher-Setup-<ver>.exe`.
+4. Crea un release en GitHub con la etiqueta `v<ver>`, adjunta ese exe y pon su SHA256 en las notas.
+
 ## Cómo funciona
 
 El widget habla con la API HTTP local que usa la propia app de GG:
@@ -85,8 +94,8 @@ se puede consultar en `C:\ProgramData\SteelSeries\SteelSeries Engine 3\coreProps
 ## Limitaciones conocidas
 
 - Depende de una API no oficial; puede romperse sin aviso.
-- Solo modo clásico de Sonar; no cambia presets (Quickset) ni volúmenes.
-- La interfaz está en español.
+- Solo modo clásico de Sonar; no cambia Quickset ni volúmenes.
+- La interfaz está en español o inglés, según el idioma de Windows.
 - No está en la Microsoft Store: el instalador usa un certificado autofirmado, así que Windows puede mostrar un aviso de SmartScreen.
 
 ## Transparencia sobre el uso de IA
